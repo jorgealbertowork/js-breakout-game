@@ -31,8 +31,8 @@ const paddleProps = {
 };
 
 const brickProps = {
-  w: 70,
-  h: 20,
+  width: 70,
+  height: 20,
   offsetX: 45,
   offsetY: 60,
   padding: 10,
@@ -44,9 +44,11 @@ const bricks = [];
 for (let i = 0; i < brickRowCount; i++) {
   bricks[i] = [];
   for (let j = 0; j < brickColumnCount; j++) {
-    const x = i * (brickProps.w + brickProps.padding) + brickProps.offsetX;
-    const y = j * (brickProps.h + brickProps.padding) + brickProps.offsetY;
-    bricks[i][j] = { x, y, ...brickProps };
+    const xpos =
+      i * (brickProps.width + brickProps.padding) + brickProps.offsetX;
+    const ypos =
+      j * (brickProps.height + brickProps.padding) + brickProps.offsetY;
+    bricks[i][j] = { xpos, ypos, ...brickProps };
   }
 }
 
@@ -86,7 +88,7 @@ function drawBricksOnCanvas() {
   bricks.forEach((column) => {
     column.forEach((brick) => {
       ctx.beginPath();
-      ctx.rect(brick.x, brick.y, brick.w, brick.h);
+      ctx.rect(brick.xpos, brick.ypos, brick.width, brick.height);
       ctx.fillStyle = brick.visible ? "#0095dd" : "transparent";
       ctx.fill();
       ctx.closePath();
@@ -141,10 +143,10 @@ function moveBall() {
     column.forEach((brick) => {
       if (brick.visible) {
         if (
-          ballProps.xpos - ballProps.size > brick.x && // brick left-side check
-          ballProps.xpos + ballProps.size < brick.x + brick.w && // brick right-side check
-          ballProps.ypos + ballProps.size > brick.y && //brick top-side check
-          ballProps.ypos - ballProps.size < brick.y + brick.h // brick bottom-side check
+          ballProps.xpos - ballProps.size > brick.xpos && // brick left-side check
+          ballProps.xpos + ballProps.size < brick.xpos + brick.width && // brick right-side check
+          ballProps.ypos + ballProps.size > brick.ypos && //brick top-side check
+          ballProps.ypos - ballProps.size < brick.ypos + brick.height // brick bottom-side check
         ) {
           ballProps.ydir *= -1;
           brick.visible = false;
